@@ -80,20 +80,5 @@ nefes-fub3v/
 ├── notebooks/                   # Google Colab (.ipynb) veri ve model defterleri
 ├── api/                         # Hafif FastAPI servisi ve eğitilmiş model
 ├── web/                         # React + Tailwind + Framer Motion web arayüzü
-├── presentation/                # FUB3V sunumu ve PDF yedeği
-└── gorevler/                    # Ekip üyelerinin kişiye özel PDF görev rehberleri
+└── presentation/                # FUB3V sunumu ve PDF yedeği
 ```
-
----
-
-## Ekip ve Görev Rehberleri
-
-| Üye | Rol | Görev Rehberi |
-| :--- | :--- | :--- |
-| **Nisa Çeker** | Veri Seçimi, Temizleme & Özellik Üretimi | [Nisa_Gorev_Rehberi.pdf](gorevler/nisa/Nisa_Gorev_Rehberi.pdf) |
-| **Elif Ertan** | Yapay Zekâ Modeli & FastAPI Servisi | [Elif_Gorev_Rehberi.pdf](gorevler/elif/Elif_Gorev_Rehberi.pdf) |
-| **Mervegül Saltık** | Web Arayüzü, Animasyonlar & İnteraktif Harita | [Merve_Gorev_Rehberi.pdf](gorevler/merve/Merve_Gorev_Rehberi.pdf) |
-| **Zeynep Erdoğan** | API Entegrasyonu, Karar Kuralları & Saha Önerileri | [Zeynep_Gorev_Rehberi.pdf](gorevler/zeynep/Zeynep_Gorev_Rehberi.pdf) |
-| **Halil Hadra Uzun** | Sunum Yönetimi & Koordinasyon | [Halil_Sunum_Rehberi.pdf](gorevler/halil/Halil_Sunum_Rehberi.pdf) |
-
-> **Not:** Bu dosya projenin tek ana `README.md` dosyasıdır. Ekip üyeleri kendi çalışma notlarını yalnızca `gorevler/<isim>/README.md` altında tutar.
