@@ -1,0 +1,105 @@
+{
+  "is_sample_template": true,
+  "note": "BU DOSYA 1. GUN BASLANGIC SABLONUDUR. Elif gercek model ciktisini uretince bu sayilar guncellenecektir.",
+  "generated_at": "2026-12-22T12:00:00Z",
+  "pilot_region_name": "Secilen Veri Seti Bolgesi (Gercek Koordinatlar Eklenecek)",
+  "turkey_adaptation_note": "Turkiye uyarlama ornegi (Keban/Hazar vb.) sadece gelecek asama senaryosu olarak gosterilebilir; acik yerel zaman serisi yoksa gercek olcum gibi sunulmaz.",
+  "threshold_mg_l": 5.0,
+  "model_metrics": {
+    "algorithm": "RandomForestClassifier",
+    "f1_3day": null,
+    "f1_7day": null,
+    "status": "model_henuz_egitilmedi"
+  },
+  "regions": [
+    {
+      "id": "bolge-1",
+      "name": "Ornek Istasyon A (Yuksek Risk Demo)",
+      "lat": 38.80,
+      "lng": 38.75,
+      "data_status": "ok",
+      "risk_level": "yuksek",
+      "risk_probability_3d": 0.82,
+      "risk_probability_7d": 0.75,
+      "latest_do_mg_l": 5.3,
+      "water_temp_c": 24.1,
+      "ndci_status": "yuksek",
+      "ndti_status": "normal",
+      "interpretation": "Alg artisi olasiligi yuksek.",
+      "recommendation": "24 saat icinde yerinde DO ve klorofil-a olcumu planlayin.",
+      "forecast_series": [
+        { "day": "Bugün", "do_mg_l": 5.3 },
+        { "day": "+1g", "do_mg_l": 5.0 },
+        { "day": "+2g", "do_mg_l": 4.7 },
+        { "day": "+3g", "do_mg_l": 4.4 },
+        { "day": "+5g", "do_mg_l": 4.6 },
+        { "day": "+7g", "do_mg_l": 4.8 }
+      ]
+    },
+    {
+      "id": "bolge-2",
+      "name": "Ornek Istasyon B (Orta Risk Demo)",
+      "lat": 38.83,
+      "lng": 38.81,
+      "data_status": "ok",
+      "risk_level": "orta",
+      "risk_probability_3d": 0.54,
+      "risk_probability_7d": 0.58,
+      "latest_do_mg_l": 6.1,
+      "water_temp_c": 22.4,
+      "ndci_status": "normal",
+      "ndti_status": "yuksek",
+      "interpretation": "Yagis sonrasi tasinan tortu etkili olabilir.",
+      "recommendation": "Yagis kaydi ve saha bulaniklik olcumunu karsilastirin.",
+      "forecast_series": [
+        { "day": "Bugün", "do_mg_l": 6.1 },
+        { "day": "+1g", "do_mg_l": 5.9 },
+        { "day": "+2g", "do_mg_l": 5.6 },
+        { "day": "+3g", "do_mg_l": 5.4 },
+        { "day": "+5g", "do_mg_l": 5.2 },
+        { "day": "+7g", "do_mg_l": 5.3 }
+      ]
+    },
+    {
+      "id": "bolge-3",
+      "name": "Ornek Istasyon C (Dusuk Risk Demo)",
+      "lat": 38.77,
+      "lng": 38.70,
+      "data_status": "ok",
+      "risk_level": "dusuk",
+      "risk_probability_3d": 0.18,
+      "risk_probability_7d": 0.22,
+      "latest_do_mg_l": 7.6,
+      "water_temp_c": 19.8,
+      "ndci_status": "normal",
+      "ndti_status": "normal",
+      "interpretation": "Degerler olagan aralikta.",
+      "recommendation": "Rutin izlemeye devam edin.",
+      "forecast_series": [
+        { "day": "Bugün", "do_mg_l": 7.6 },
+        { "day": "+1g", "do_mg_l": 7.5 },
+        { "day": "+2g", "do_mg_l": 7.4 },
+        { "day": "+3g", "do_mg_l": 7.3 },
+        { "day": "+5g", "do_mg_l": 7.2 },
+        { "day": "+7g", "do_mg_l": 7.4 }
+      ]
+    },
+    {
+      "id": "bolge-4",
+      "name": "Ornek Istasyon D (Veri Yetersiz)",
+      "lat": 38.74,
+      "lng": 38.78,
+      "data_status": "veri_yetersiz",
+      "risk_level": "bilinmiyor",
+      "risk_probability_3d": null,
+      "risk_probability_7d": null,
+      "latest_do_mg_l": null,
+      "water_temp_c": null,
+      "ndci_status": "veri_yetersiz",
+      "ndti_status": "veri_yetersiz",
+      "interpretation": "Yeterli gecmis veri yok (veri yetersiz).",
+      "recommendation": "Uyari uretmeyin; bu bolgede ek olcum biriktirin.",
+      "forecast_series": []
+    }
+  ]
+}
