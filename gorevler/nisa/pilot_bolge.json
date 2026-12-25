@@ -1,0 +1,30 @@
+{
+  "turkey_adaptation_scenario": {
+    "name": "Keban Baraj Gölü — Türkiye uyarlama senaryosu",
+    "lat": 38.64929,
+    "lng": 39.48811,
+    "coordinate_note": "Gölün coğrafi yer işareti; ölçüm istasyonu veya sensör noktası değil.",
+    "coordinate_source": "https://www.mindat.org/feature-308387.html",
+    "data_status": "veri_yetersiz",
+    "risk_level": "bilinmiyor",
+    "risk_probability_3d": null,
+    "risk_probability_7d": null,
+    "latest_do_mg_l": null,
+    "water_temp_c": null,
+    "ndci_status": "veri_yetersiz",
+    "ndti_status": "veri_yetersiz",
+    "forecast_series": [],
+    "recommendation": "Yerel zaman damgalı DO ve sıcaklık ölçümü biriktirin; gerçek alarm üretmeyin."
+  },
+  "model_development_station": {
+    "name": "Cheney Reservoir, Kansas, ABD",
+    "station_id": "USGS-07144790",
+    "lat": 37.7261230534097,
+    "lng": -97.7942177426252,
+    "coordinate_note": "Gerçek USGS istasyonu; hassasiyet yaklaşık +/-1 yay dakikası.",
+    "source_url": "https://waterdata.usgs.gov/monitoring-location/USGS-07144790/",
+    "historical_start": "2014-10-01",
+    "historical_end": "2023-12-31",
+    "note": "Model geliştirme verisi; Keban'a taşınamaz."
+  }
+}
