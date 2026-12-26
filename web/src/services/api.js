@@ -1,27 +1,64 @@
-// ---------------------------------------------------------------
-// VERİ SERVİSİ — BU DOSYANIN SAHİBİ ZEYNEP
-//
-// Şu an GEÇİCİ sürüm: sadece demo_predictions.json dosyasını döndürür.
-// Zeynep kendi görevinde bunu gerçek sürümle değiştirecek:
-//   1) önce Elif'in API'sini dener (http://localhost:8000/regions)
-//   2) API kapalıysa bu JSON'a düşer (fallback)
-//
-// ÖNEMLİ ANLAŞMA: Fonksiyonların DÖNÜŞ ŞEKLİ değişmemeli.
-// Merve'nin bileşenleri sadece bu şekle güvenir:
-//   fetchRegions()      -> { source: 'live' | 'fallback', data: <JSON> }
-//   predictScenario(x)  -> { risk_level, risk_probability_3d, interpretation, recommendation, source }
-//                          veya henüz hazır değilse null
-// ---------------------------------------------------------------
-import demo from '../data/demo_predictions.json'
+// ZEYNEP SERVİSİ — BU DOSYANIN SAHİBİ ZEYNEP
+import demo from '../data/demo_predictions.json';
+import { evaluateWaterCondition } from '../data/rules';
 
-export async function fetchRegions() {
-  return { source: 'fallback', data: demo }
+const API_BASE_URL = 'http://localhost:8000';
+const TIMEOUT_MS = 2000;
+
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    clearTimeout(id);
+    if (!response.ok) throw new Error('API yanıt vermedi');
+    return await response.json();
+  } catch (error) {
+    clearTimeout(id);
+    throw error;
+  }
 }
 
-// payload (Elif'in POST /predict alanlarıyla aynı):
-// { water_temp_c, latest_do_mg_l, ndci_status, ndti_status }
-// ndci_status / ndti_status: 'normal' | 'yuksek'
+export async function fetchRegions() {
+  try {
+    const liveData = await fetchWithTimeout(`${API_BASE_URL}/regions`);
+    return { source: 'live', data: liveData };
+  } catch (error) {
+    return { source: 'fallback', data: demo };
+  }
+}
+
 export async function predictScenario(payload) {
-  void payload
-  return null // Zeynep: POST /predict veya yerel kural tahmini
+  try {
+    const livePrediction = await fetchWithTimeout(`${API_BASE_URL}/predict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return livePrediction;
+  } catch (error) {
+    const doVal = payload.latest_do_mg_l;
+    const isDataMissing = doVal === null || doVal === undefined || Number.isNaN(doVal);
+
+    let prob3d = 0.20;
+    if (!isDataMissing) {
+      if (doVal < 5.0) prob3d = 0.85;
+      else if (doVal < 6.0 || payload.ndci_status === 'yuksek' || payload.ndti_status === 'yuksek') prob3d = 0.55;
+      else prob3d = 0.18;
+    }
+
+    const evaluated = evaluateWaterCondition({
+      ...payload,
+      data_status: isDataMissing ? 'veri_yetersiz' : 'ok',
+      risk_probability_3d: prob3d,
+      risk_probability_7d: prob3d
+    });
+
+    return {
+      risk_level: evaluated.risk_level,
+      risk_probability_3d: isDataMissing ? null : prob3d,
+      interpretation: evaluated.interpretation,
+      recommendation: evaluated.recommendation
+    };
+  }
 }
