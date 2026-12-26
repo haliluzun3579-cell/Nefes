@@ -19,27 +19,38 @@ function makeIcon(color, pulse, selected) {
   })
 }
 
-// Harita ilk açıldığında bütün noktaları kadraja sığdırır.
-// Gerçek veri setinin koordinatları gelince harita kendiliğinden oraya gider.
-function FitToRegions({ regions }) {
+// Haritanın bakış açısını yönetir:
+//  - seçili istasyon yoksa bütün istasyonları kadraja sığdırır
+//  - bir istasyon seçilince oraya uçar (sağdaki panel için biraz sola kaydırarak)
+function Camera({ regions, selected }) {
   const map = useMap()
   useEffect(() => {
-    if (!regions.length) return
-    const bounds = L.latLngBounds(regions.map((r) => [r.lat, r.lng]))
-    map.fitBounds(bounds, { padding: [60, 60], maxZoom: 12 })
-  }, [regions, map])
+    if (selected) {
+      const wide = map.getSize().x > 700
+      const zoom = 10
+      const point = map.project([selected.lat, selected.lng], zoom).add([wide ? 190 : 0, 0])
+      map.flyTo(map.unproject(point, zoom), zoom, { duration: 1.2 })
+    } else if (map.getSize().x < 700 && regions.length) {
+      // Telefonda iki kıta birden sığmaz: ilk istasyonu (veri olanı) göster
+      map.setView([regions[0].lat, regions[0].lng], 5)
+    } else if (regions.length) {
+      map.flyToBounds(L.latLngBounds(regions.map((r) => [r.lat, r.lng])), { padding: [70, 90], maxZoom: 11, duration: 0.8 })
+    }
+  }, [regions, selected, map])
   return null
 }
 
 export default function MapView({ regions, allRegions, selectedId, onSelect }) {
   // Kadraj, filtreden bağımsız olarak bütün istasyonlara göre ayarlanır
   const fitRegions = useMemo(() => allRegions.filter((r) => r.lat != null && r.lng != null), [allRegions])
+  const target = useMemo(() => fitRegions.find((r) => r.id === selectedId) ?? null, [fitRegions, selectedId])
 
   return (
     <MapContainer
-      center={[39, 35]}
-      zoom={6}
-      scrollWheelZoom
+      center={[38, -29]}
+      zoom={3}
+      minZoom={2}
+      scrollWheelZoom={false} // sayfa kaydırılırken harita yanlışlıkla uzaklaşmasın
       attributionControl={false}
       className="h-full w-full"
       style={{ borderRadius: '1rem' }}
@@ -54,7 +65,7 @@ export default function MapView({ regions, allRegions, selectedId, onSelect }) {
       />
       {/* Kaynak yazısı solda: sağda detay paneli üstünü kapatıyordu */}
       <AttributionControl position="bottomleft" />
-      <FitToRegions regions={fitRegions} />
+      <Camera regions={fitRegions} selected={target} />
 
       {regions.map((r) => {
         const key = riskKey(r)

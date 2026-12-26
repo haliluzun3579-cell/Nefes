@@ -11,7 +11,7 @@ export const TABS = [
 // bir sekmeden diğerine kayarak geçer (Framer Motion'ın ortak düzen animasyonu).
 export default function Tabs({ active, onChange }) {
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+    <div>
       <div className="glass inline-flex gap-1 p-1">
         {TABS.map(({ key, label, icon: Icon }) => (
           <button
