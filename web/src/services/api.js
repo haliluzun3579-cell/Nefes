@@ -1,5 +1,4 @@
 // ZEYNEP SERVİSİ — BU DOSYANIN SAHİBİ ZEYNEP
-// ZEYNEP SERVİSİ — BU DOSYANIN SAHİBİ ZEYNEP
 import demo from '../data/demo_predictions.json';
 import { evaluateWaterCondition } from '../data/rules';
 
