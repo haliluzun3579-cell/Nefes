@@ -26,6 +26,7 @@ body {
     radial-gradient(1200px 600px at 80% -10%, rgba(23, 190, 187, 0.12), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgba(23, 120, 190, 0.12), transparent 60%),
     var(--color-deep);
+  background-attachment: fixed; /* uzun sayfada renk geçişi tekrar edip çizgi yapmasın */
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -100,4 +101,49 @@ body {
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(143, 166, 182, 0.45) transparent;
+}
+
+/* Sayfa içi bağlantılar yumuşak kaysın */
+html { scroll-behavior: smooth; }
+
+/* Giriş ekranındaki yükselen kabarcıklar */
+.nefes-bubble {
+  position: absolute;
+  bottom: -30px;
+  border-radius: 9999px;
+  border: 1px solid rgba(110, 231, 228, 0.6);
+  background: rgba(23, 190, 187, 0.14);
+  animation: nefes-rise linear infinite;
+}
+@keyframes nefes-rise {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  12%  { opacity: 0.8; }
+  60%  { transform: translate(14px, -60vh); }
+  100% { transform: translate(-6px, -105vh); opacity: 0; }
+}
+
+/* Giriş ekranındaki dalgalar: genişlik %200, yarısı kadar kayınca başa döner ve ek yeri görünmez */
+.nefes-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  min-width: 2400px;
+  animation: nefes-flow linear infinite;
+}
+.nefes-wave-back  { height: 100%; animation-duration: 26s; }
+.nefes-wave-mid   { height: 76%;  animation-duration: 18s; animation-direction: reverse; }
+.nefes-wave-front { height: 50%;  animation-duration: 12s; }
+@keyframes nefes-flow {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Klavyeyle gezenler hangi düğmede olduğunu görsün */
+:focus-visible { outline: 2px solid #17BEBB; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nefes-bubble { animation: none; display: none; }
+  .nefes-wave { animation: none; }
 }
