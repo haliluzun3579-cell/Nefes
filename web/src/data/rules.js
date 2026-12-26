@@ -26,10 +26,12 @@ export function evaluateWaterCondition(data) {
   }
 
   const riskProb = Math.max(data.risk_probability_3d ?? 0, data.risk_probability_7d ?? 0);
+  // Günün en düşük oksijeni verildiyse ona da bak; ortalama iyi görünürken en düşük kritik olabilir
+  const lowestDo = Math.min(data.latest_do_mg_l, data.do_min_mg_l ?? data.latest_do_mg_l);
   const isNdciHigh = data.ndci_status === 'yuksek';
   const isNdtiHigh = data.ndti_status === 'yuksek';
 
-  if (riskProb >= 0.7 || data.latest_do_mg_l < 5.0 || data.risk_level === 'yuksek') {
+  if (riskProb >= 0.7 || lowestDo < 5.0 || data.risk_level === 'yuksek') {
     let extraNote = '3–7 günde kritik düşüş riski.';
     if (isNdciHigh && !isNdtiHigh) extraNote = 'Alg artışı olasıdır ve 3–7 günde kritik düşüş riski var.';
     else if (isNdciHigh && isNdtiHigh) extraNote = 'Alg ve bulanıklık birlikte yüksek; kritik oksijen düşüş riski var.';
@@ -69,6 +71,17 @@ export function evaluateWaterCondition(data) {
       badge_text: 'Orta Risk (Tortu Şüphesi)',
       interpretation: 'Taşınan tortu olabilir.',
       recommendation: 'Yağış ve saha bulanıklık kaydını karşılaştırın.'
+    };
+  }
+
+  // Uydu göstergeleri normal ama oksijen riski orta (%40–70) veya değer sınıra yakın
+  if (riskProb >= 0.4 || lowestDo < 6.0) {
+    return {
+      data_status: 'ok',
+      risk_level: 'orta',
+      badge_text: 'Orta Risk',
+      interpretation: 'Oksijen sınıra yaklaşabilir.',
+      recommendation: 'Bölgeyi daha sık izleyin, ölçüm aralığını kısaltın.'
     };
   }
 
