@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
-import { X, Thermometer, Droplets, Lightbulb, MessageSquareText } from 'lucide-react'
+import { X, Thermometer, Droplets, Lightbulb } from 'lucide-react'
 import { RISK, riskKey, fmt } from '../lib/risk'
-import ForecastChart from './ForecastChart'
+import NoData from './NoData'
+import OxygenChart from './OxygenChart'
+import { longDate } from '../lib/snapshots'
 import { ProbabilityBar, IndexBadge, RiskBadge } from './Indicators'
 
 // Haritada bir noktaya tıklayınca sağdan kayarak açılan detay çekmecesi.
@@ -13,7 +15,6 @@ export default function RegionDrawer({ region, threshold, onClose }) {
 
   return (
     <motion.aside
-      key={region.id}
       initial={{ x: '105%', opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: '105%', opacity: 0 }}
@@ -23,8 +24,8 @@ export default function RegionDrawer({ region, threshold, onClose }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wider text-muted">İstasyon</p>
-          <h3 className="mt-0.5 text-lg font-semibold leading-snug">{region.name}</h3>
+          <h3 className="text-lg font-semibold leading-snug">{region.name}</h3>
+          {region.measurement_date && <p className="mt-0.5 text-sm text-muted">{longDate(region.measurement_date)}</p>}
         </div>
         <button onClick={onClose} className="rounded-lg p-1.5 text-muted hover:bg-white/10 hover:text-ink" aria-label="Kapat">
           <X size={18} />
@@ -36,19 +37,14 @@ export default function RegionDrawer({ region, threshold, onClose }) {
       </div>
 
       {noData ? (
-        <div className="mt-5 rounded-xl border border-risk-none/40 bg-risk-none/10 p-4 text-sm">
-          <p className="font-medium">Veri yetersiz — uyarı üretilmez.</p>
-          <p className="mt-1 text-muted">
-            Bu istasyonda tahmin için yeterli geçmiş ölçüm yok. Sistem burada risk tahmini yapmaz.
-          </p>
-        </div>
+        <NoData region={region} />
       ) : (
         <>
           {/* Son ölçüm değerleri */}
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-              <p className="flex items-center gap-1.5 text-xs text-muted"><Droplets size={14} /> Son DO</p>
-              <p className="mt-1 text-xl font-semibold">{fmt(region.latest_do_mg_l, 1)} <span className="text-sm text-muted">mg/L</span></p>
+              <p className="flex items-center gap-1.5 text-xs text-muted"><Droplets size={14} /> En düşük oksijen</p>
+              <p className="mt-1 text-xl font-semibold">{fmt(region.latest_do_min_mg_l ?? region.latest_do_mg_l, 1)} <span className="text-sm text-muted">mg/L</span></p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <p className="flex items-center gap-1.5 text-xs text-muted"><Thermometer size={14} /> Su sıcaklığı</p>
@@ -62,26 +58,24 @@ export default function RegionDrawer({ region, threshold, onClose }) {
             <ProbabilityBar label="7 gün içinde kritik düşüş riski" value={region.risk_probability_7d} />
           </div>
 
-          {/* Tahmin grafiği */}
+          {/* Önceki 30 günün gerçek ölçümleri */}
           <div className="mt-5">
-            <p className="mb-1 text-sm font-medium">DO tahmini</p>
-            <ForecastChart series={region.forecast_series} threshold={threshold} height={190} />
+            <p className="mb-1 text-sm font-medium">Önceki 30 günün oksijeni (mg/L)</p>
+            <OxygenChart key={region.measurement_date} region={region} threshold={threshold} height={180} />
           </div>
         </>
       )}
 
-      {/* Uydu göstergeleri */}
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <IndexBadge name="NDCI" hint="Klorofil (alg) göstergesi" status={region.ndci_status} />
-        <IndexBadge name="NDTI" hint="Bulanıklık göstergesi" status={region.ndti_status} />
-      </div>
+      {!noData && (
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <IndexBadge name="NDCI" hint="Klorofil (alg) göstergesi" status={region.ndci_status} />
+          <IndexBadge name="NDTI" hint="Bulanıklık göstergesi" status={region.ndti_status} />
+        </div>
+      )}
 
       {/* Yorum ve saha önerisi (JSON'dan geliyor) */}
       <div className="mt-5 space-y-3 text-sm">
-        <div className="flex gap-2">
-          <MessageSquareText size={16} className="mt-0.5 shrink-0 text-cyan" />
-          <p><span className="text-muted">Yorum: </span>{region.interpretation}</p>
-        </div>
+        {!noData && <p>{region.interpretation}</p>}
         <div className="flex gap-2 rounded-xl border border-cyan/30 bg-cyan/10 p-3">
           <Lightbulb size={16} className="mt-0.5 shrink-0 text-cyan" />
           <p><span className="font-medium">Saha önerisi: </span>{region.recommendation}</p>

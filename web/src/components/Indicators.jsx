@@ -28,7 +28,6 @@ export function ProbabilityBar({ label, value }) {
 
 // NDCI / NDTI durum rozeti.
 // JSON'da bu göstergeler sayı değil "yuksek/normal/veri_yetersiz" olarak geliyor.
-// Elif sayısal değer eklerse burası ilerleme çubuğuna çevrilebilir.
 export function IndexBadge({ name, hint, status }) {
   const s = indexStatus(status)
   return (
@@ -65,7 +64,7 @@ export function RiskBadge({ riskInfo, pulse }) {
         )}
         <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: riskInfo.color }} />
       </span>
-      {riskInfo.label} risk
+      {riskInfo.label === 'Veri yetersiz' ? riskInfo.label : `${riskInfo.label} risk`}
     </span>
   )
 }
