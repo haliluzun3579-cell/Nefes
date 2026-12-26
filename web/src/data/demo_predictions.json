@@ -1,105 +1,931 @@
 {
-  "is_sample_template": true,
-  "note": "BU DOSYA 1. GUN BASLANGIC SABLONUDUR. Elif gercek model ciktisini uretince bu sayilar guncellenecektir.",
-  "generated_at": "2026-12-22T12:00:00Z",
-  "pilot_region_name": "Secilen Veri Seti Bolgesi (Gercek Koordinatlar Eklenecek)",
-  "turkey_adaptation_note": "Turkiye uyarlama ornegi (Keban/Hazar vb.) sadece gelecek asama senaryosu olarak gosterilebilir; acik yerel zaman serisi yoksa gercek olcum gibi sunulmaz.",
-  "threshold_mg_l": 5.0,
-  "model_metrics": {
-    "algorithm": "RandomForestClassifier",
-    "f1_3day": null,
-    "f1_7day": null,
-    "status": "model_henuz_egitilmedi"
+ "is_sample_template": false,
+ "note": "Gerçek tarihsel ölçüm ve model çıktısıdır; canlı saha tahmini değildir.",
+ "generated_at": "2026-12-26T13:05:34+00:00",
+ "pilot_region_name": "Cheney Barajı, Kansas, ABD",
+ "turkey_adaptation_note": "Keban, Türkiye uyarlama senaryosudur; açık yerel veri henüz yoktur.",
+ "threshold_mg_l": 5.0,
+ "model_metrics": {
+  "algorithm": "RandomForestClassifier",
+  "status": "model_egitildi",
+  "f1_3day": 0.7814,
+  "f1_7day": 0.8289,
+  "test_days": 464,
+  "risky_days_3d": 116,
+  "early_warning_3d": {
+   "toplam": 56,
+   "yakalanan": 29
   },
-  "regions": [
-    {
-      "id": "bolge-1",
-      "name": "Ornek Istasyon A (Yuksek Risk Demo)",
-      "lat": 38.80,
-      "lng": 38.75,
-      "data_status": "ok",
-      "risk_level": "yuksek",
-      "risk_probability_3d": 0.82,
-      "risk_probability_7d": 0.75,
-      "latest_do_mg_l": 5.3,
-      "water_temp_c": 24.1,
-      "ndci_status": "yuksek",
-      "ndti_status": "normal",
-      "interpretation": "Alg artisi olasiligi yuksek.",
-      "recommendation": "24 saat icinde yerinde DO ve klorofil-a olcumu planlayin.",
-      "forecast_series": [
-        { "day": "Bugün", "do_mg_l": 5.3 },
-        { "day": "+1g", "do_mg_l": 5.0 },
-        { "day": "+2g", "do_mg_l": 4.7 },
-        { "day": "+3g", "do_mg_l": 4.4 },
-        { "day": "+5g", "do_mg_l": 4.6 },
-        { "day": "+7g", "do_mg_l": 4.8 }
-      ]
-    },
-    {
-      "id": "bolge-2",
-      "name": "Ornek Istasyon B (Orta Risk Demo)",
-      "lat": 38.83,
-      "lng": 38.81,
-      "data_status": "ok",
-      "risk_level": "orta",
-      "risk_probability_3d": 0.54,
-      "risk_probability_7d": 0.58,
-      "latest_do_mg_l": 6.1,
-      "water_temp_c": 22.4,
-      "ndci_status": "normal",
-      "ndti_status": "yuksek",
-      "interpretation": "Yagis sonrasi tasinan tortu etkili olabilir.",
-      "recommendation": "Yagis kaydi ve saha bulaniklik olcumunu karsilastirin.",
-      "forecast_series": [
-        { "day": "Bugün", "do_mg_l": 6.1 },
-        { "day": "+1g", "do_mg_l": 5.9 },
-        { "day": "+2g", "do_mg_l": 5.6 },
-        { "day": "+3g", "do_mg_l": 5.4 },
-        { "day": "+5g", "do_mg_l": 5.2 },
-        { "day": "+7g", "do_mg_l": 5.3 }
-      ]
-    },
-    {
-      "id": "bolge-3",
-      "name": "Ornek Istasyon C (Dusuk Risk Demo)",
-      "lat": 38.77,
-      "lng": 38.70,
-      "data_status": "ok",
-      "risk_level": "dusuk",
-      "risk_probability_3d": 0.18,
-      "risk_probability_7d": 0.22,
-      "latest_do_mg_l": 7.6,
-      "water_temp_c": 19.8,
-      "ndci_status": "normal",
-      "ndti_status": "normal",
-      "interpretation": "Degerler olagan aralikta.",
-      "recommendation": "Rutin izlemeye devam edin.",
-      "forecast_series": [
-        { "day": "Bugün", "do_mg_l": 7.6 },
-        { "day": "+1g", "do_mg_l": 7.5 },
-        { "day": "+2g", "do_mg_l": 7.4 },
-        { "day": "+3g", "do_mg_l": 7.3 },
-        { "day": "+5g", "do_mg_l": 7.2 },
-        { "day": "+7g", "do_mg_l": 7.4 }
-      ]
-    },
-    {
-      "id": "bolge-4",
-      "name": "Ornek Istasyon D (Veri Yetersiz)",
-      "lat": 38.74,
-      "lng": 38.78,
-      "data_status": "veri_yetersiz",
-      "risk_level": "bilinmiyor",
-      "risk_probability_3d": null,
-      "risk_probability_7d": null,
-      "latest_do_mg_l": null,
-      "water_temp_c": null,
-      "ndci_status": "veri_yetersiz",
-      "ndti_status": "veri_yetersiz",
-      "interpretation": "Yeterli gecmis veri yok (veri yetersiz).",
-      "recommendation": "Uyari uretmeyin; bu bolgede ek olcum biriktirin.",
-      "forecast_series": []
-    }
+  "comparison_3d": [
+   {
+    "yontem": "NEFES modeli",
+    "yakalanan": 84,
+    "kacirilan": 32,
+    "yanlis_alarm": 15
+   },
+   {
+    "yontem": "Kural: bugün 5’in altında mı?",
+    "yakalanan": 60,
+    "kacirilan": 56,
+    "yanlis_alarm": 13
+   },
+   {
+    "yontem": "Kural: bugün 5,9’un altında mı?",
+    "yakalanan": 89,
+    "kacirilan": 27,
+    "yanlis_alarm": 30
+   }
   ]
+ },
+ "regions": [
+  {
+   "id": "cheney",
+   "name": "Cheney Barajı (Kansas, ABD)",
+   "station_id": "USGS-07144790",
+   "lat": 37.7261230534097,
+   "lng": -97.7942177426252,
+   "ndci_status": "veri_yetersiz",
+   "ndti_status": "veri_yetersiz",
+   "prediction_mode": "historical",
+   "forecast_series": [],
+   "measurement_date": "2023-07-03",
+   "data_status": "ok",
+   "risk_level": "yuksek",
+   "risk_probability_3d": 0.8968,
+   "risk_probability_7d": 0.9481,
+   "latest_do_mg_l": 6.7,
+   "latest_do_min_mg_l": 5.6,
+   "water_temp_c": 26.6,
+   "interpretation": "3–7 gün içinde kritik düşüş riski yüksek.",
+   "recommendation": "24 saat içinde yerinde DO ölçümü planlayın.",
+   "snapshots": [
+    {
+     "measurement_date": "2023-07-03",
+     "label": "Erken uyarı örneği",
+     "data_status": "ok",
+     "risk_level": "yuksek",
+     "risk_probability_3d": 0.8968,
+     "risk_probability_7d": 0.9481,
+     "latest_do_mg_l": 6.7,
+     "latest_do_min_mg_l": 5.6,
+     "water_temp_c": 26.6,
+     "interpretation": "3–7 gün içinde kritik düşüş riski yüksek.",
+     "recommendation": "24 saat içinde yerinde DO ölçümü planlayın.",
+     "model_inputs": {
+      "do_mg_l": 6.7,
+      "do_min_mg_l": 5.6,
+      "water_temp_c": 26.6,
+      "do_yesterday_mean": 8.0,
+      "do_prev3_mean": 7.9,
+      "water_temp_prev3_mean": 26.9,
+      "month_sin": 0.0,
+      "month_cos": -1.0
+     },
+     "history": [
+      {
+       "date": "2023-06-04",
+       "do_mg_l": 7.8,
+       "do_min_mg_l": 6.7
+      },
+      {
+       "date": "2023-06-05",
+       "do_mg_l": 8.5,
+       "do_min_mg_l": 8.0
+      },
+      {
+       "date": "2023-06-06",
+       "do_mg_l": 9.1,
+       "do_min_mg_l": 7.9
+      },
+      {
+       "date": "2023-06-07",
+       "do_mg_l": 10.4,
+       "do_min_mg_l": 8.9
+      },
+      {
+       "date": "2023-06-08",
+       "do_mg_l": 11.5,
+       "do_min_mg_l": 9.5
+      },
+      {
+       "date": "2023-06-09",
+       "do_mg_l": 11.3,
+       "do_min_mg_l": 7.7
+      },
+      {
+       "date": "2023-06-10",
+       "do_mg_l": 9.4,
+       "do_min_mg_l": 7.1
+      },
+      {
+       "date": "2023-06-11",
+       "do_mg_l": 8.9,
+       "do_min_mg_l": 7.9
+      },
+      {
+       "date": "2023-06-12",
+       "do_mg_l": 7.8,
+       "do_min_mg_l": 7.0
+      },
+      {
+       "date": "2023-06-13",
+       "do_mg_l": 7.7,
+       "do_min_mg_l": 6.9
+      },
+      {
+       "date": "2023-06-14",
+       "do_mg_l": 6.8,
+       "do_min_mg_l": 4.9
+      },
+      {
+       "date": "2023-06-15",
+       "do_mg_l": 6.2,
+       "do_min_mg_l": 4.6
+      },
+      {
+       "date": "2023-06-16",
+       "do_mg_l": 7.0,
+       "do_min_mg_l": 5.1
+      },
+      {
+       "date": "2023-06-17",
+       "do_mg_l": 7.0,
+       "do_min_mg_l": 5.9
+      },
+      {
+       "date": "2023-06-18",
+       "do_mg_l": 7.2,
+       "do_min_mg_l": 5.5
+      },
+      {
+       "date": "2023-06-19",
+       "do_mg_l": 5.2,
+       "do_min_mg_l": 4.1
+      },
+      {
+       "date": "2023-06-20",
+       "do_mg_l": 4.7,
+       "do_min_mg_l": 3.4
+      },
+      {
+       "date": "2023-06-21",
+       "do_mg_l": 5.8,
+       "do_min_mg_l": 5.0
+      },
+      {
+       "date": "2023-06-22",
+       "do_mg_l": 6.1,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-06-23",
+       "do_mg_l": 5.8,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2023-06-24",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2023-06-25",
+       "do_mg_l": 8.8,
+       "do_min_mg_l": 6.5
+      },
+      {
+       "date": "2023-06-26",
+       "do_mg_l": 7.7,
+       "do_min_mg_l": 5.8
+      },
+      {
+       "date": "2023-06-27",
+       "do_mg_l": 5.4,
+       "do_min_mg_l": 3.1
+      },
+      {
+       "date": "2023-06-28",
+       "do_mg_l": 5.8,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-06-29",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 5.8
+      },
+      {
+       "date": "2023-06-30",
+       "do_mg_l": 7.2,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-07-01",
+       "do_mg_l": 8.5,
+       "do_min_mg_l": 6.9
+      },
+      {
+       "date": "2023-07-02",
+       "do_mg_l": 8.0,
+       "do_min_mg_l": 6.4
+      },
+      {
+       "date": "2023-07-03",
+       "do_mg_l": 6.7,
+       "do_min_mg_l": 5.6
+      }
+     ],
+     "actual_after": [
+      {
+       "date": "2023-07-04",
+       "do_mg_l": 6.3,
+       "do_min_mg_l": 3.7
+      },
+      {
+       "date": "2023-07-05",
+       "do_mg_l": 6.0,
+       "do_min_mg_l": 4.1
+      },
+      {
+       "date": "2023-07-06",
+       "do_mg_l": 5.2,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2023-07-07",
+       "do_mg_l": 5.3,
+       "do_min_mg_l": 4.9
+      },
+      {
+       "date": "2023-07-08",
+       "do_mg_l": 5.8,
+       "do_min_mg_l": 4.8
+      },
+      {
+       "date": "2023-07-09",
+       "do_mg_l": 6.1,
+       "do_min_mg_l": 4.8
+      },
+      {
+       "date": "2023-07-10",
+       "do_mg_l": 7.8,
+       "do_min_mg_l": 5.8
+      }
+     ]
+    },
+    {
+     "measurement_date": "2023-09-13",
+     "label": "Orta risk örneği",
+     "data_status": "ok",
+     "risk_level": "orta",
+     "risk_probability_3d": 0.5472,
+     "risk_probability_7d": 0.6651,
+     "latest_do_mg_l": 6.4,
+     "latest_do_min_mg_l": 5.1,
+     "water_temp_c": 23.2,
+     "interpretation": "Oksijen sınıra yaklaşabilir.",
+     "recommendation": "Bölgeyi daha sık izleyin, ölçüm aralığını kısaltın.",
+     "model_inputs": {
+      "do_mg_l": 6.4,
+      "do_min_mg_l": 5.1,
+      "water_temp_c": 23.2,
+      "do_yesterday_mean": 6.0,
+      "do_prev3_mean": 6.1,
+      "water_temp_prev3_mean": 23.867,
+      "month_sin": -0.866,
+      "month_cos": -0.5
+     },
+     "history": [
+      {
+       "date": "2023-08-15",
+       "do_mg_l": 6.7,
+       "do_min_mg_l": 5.6
+      },
+      {
+       "date": "2023-08-16",
+       "do_mg_l": 5.7,
+       "do_min_mg_l": 4.9
+      },
+      {
+       "date": "2023-08-17",
+       "do_mg_l": 6.2,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-08-18",
+       "do_mg_l": 5.2,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2023-08-19",
+       "do_mg_l": 7.0,
+       "do_min_mg_l": 5.7
+      },
+      {
+       "date": "2023-08-20",
+       "do_mg_l": 8.1,
+       "do_min_mg_l": 6.3
+      },
+      {
+       "date": "2023-08-21",
+       "do_mg_l": 6.0,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2023-08-22",
+       "do_mg_l": 6.2,
+       "do_min_mg_l": 3.8
+      },
+      {
+       "date": "2023-08-23",
+       "do_mg_l": 8.8,
+       "do_min_mg_l": 4.9
+      },
+      {
+       "date": "2023-08-24",
+       "do_mg_l": 7.2,
+       "do_min_mg_l": 3.2
+      },
+      {
+       "date": "2023-08-25",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 2.6
+      },
+      {
+       "date": "2023-08-26",
+       "do_mg_l": 6.2,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-08-27",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 4.7
+      },
+      {
+       "date": "2023-08-28",
+       "do_mg_l": 5.9,
+       "do_min_mg_l": 3.1
+      },
+      {
+       "date": "2023-08-29",
+       "do_mg_l": 7.3,
+       "do_min_mg_l": 2.4
+      },
+      {
+       "date": "2023-08-30",
+       "do_mg_l": 6.0,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-08-31",
+       "do_mg_l": 3.2,
+       "do_min_mg_l": 2.0
+      },
+      {
+       "date": "2023-09-01",
+       "do_mg_l": 4.7,
+       "do_min_mg_l": 3.9
+      },
+      {
+       "date": "2023-09-02",
+       "do_mg_l": 5.8,
+       "do_min_mg_l": 4.9
+      },
+      {
+       "date": "2023-09-03",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 5.9
+      },
+      {
+       "date": "2023-09-04",
+       "do_mg_l": 6.3,
+       "do_min_mg_l": 5.7
+      },
+      {
+       "date": "2023-09-05",
+       "do_mg_l": 7.4,
+       "do_min_mg_l": 5.7
+      },
+      {
+       "date": "2023-09-06",
+       "do_mg_l": 8.4,
+       "do_min_mg_l": 7.4
+      },
+      {
+       "date": "2023-09-07",
+       "do_mg_l": 5.9,
+       "do_min_mg_l": 4.3
+      },
+      {
+       "date": "2023-09-08",
+       "do_mg_l": 6.0,
+       "do_min_mg_l": 5.0
+      },
+      {
+       "date": "2023-09-09",
+       "do_mg_l": 6.1,
+       "do_min_mg_l": 5.6
+      },
+      {
+       "date": "2023-09-10",
+       "do_mg_l": 6.1,
+       "do_min_mg_l": 5.3
+      },
+      {
+       "date": "2023-09-11",
+       "do_mg_l": 6.2,
+       "do_min_mg_l": 5.8
+      },
+      {
+       "date": "2023-09-12",
+       "do_mg_l": 6.0,
+       "do_min_mg_l": 5.0
+      },
+      {
+       "date": "2023-09-13",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 5.1
+      }
+     ],
+     "actual_after": [
+      {
+       "date": "2023-09-14",
+       "do_mg_l": 5.8,
+       "do_min_mg_l": 4.6
+      },
+      {
+       "date": "2023-09-15",
+       "do_mg_l": 6.3,
+       "do_min_mg_l": 5.5
+      },
+      {
+       "date": "2023-09-16",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 5.2
+      },
+      {
+       "date": "2023-09-17",
+       "do_mg_l": 6.5,
+       "do_min_mg_l": 5.1
+      },
+      {
+       "date": "2023-09-18",
+       "do_mg_l": 5.9,
+       "do_min_mg_l": 4.9
+      },
+      {
+       "date": "2023-09-19",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 6.3
+      },
+      {
+       "date": "2023-09-20",
+       "do_mg_l": 6.8,
+       "do_min_mg_l": 5.9
+      }
+     ]
+    },
+    {
+     "measurement_date": "2022-09-22",
+     "label": "Modelin kaçırdığı gün",
+     "data_status": "ok",
+     "risk_level": "dusuk",
+     "risk_probability_3d": 0.0338,
+     "risk_probability_7d": 0.2346,
+     "latest_do_mg_l": 7.5,
+     "latest_do_min_mg_l": 6.9,
+     "water_temp_c": 23.0,
+     "interpretation": "Model yakın dönemde kritik düşüş beklemiyor.",
+     "recommendation": "Rutin izlemeye devam edin.",
+     "model_inputs": {
+      "do_mg_l": 7.5,
+      "do_min_mg_l": 6.9,
+      "water_temp_c": 23.0,
+      "do_yesterday_mean": 7.8,
+      "do_prev3_mean": 7.833,
+      "water_temp_prev3_mean": 23.767,
+      "month_sin": -0.866,
+      "month_cos": -0.5
+     },
+     "history": [
+      {
+       "date": "2022-08-24",
+       "do_mg_l": 4.8,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2022-08-25",
+       "do_mg_l": 4.1,
+       "do_min_mg_l": 2.3
+      },
+      {
+       "date": "2022-08-26",
+       "do_mg_l": 4.7,
+       "do_min_mg_l": 2.4
+      },
+      {
+       "date": "2022-08-27",
+       "do_mg_l": 4.6,
+       "do_min_mg_l": 2.6
+      },
+      {
+       "date": "2022-08-28",
+       "do_mg_l": 5.4,
+       "do_min_mg_l": 4.5
+      },
+      {
+       "date": "2022-08-29",
+       "do_mg_l": 5.2,
+       "do_min_mg_l": 3.6
+      },
+      {
+       "date": "2022-08-30",
+       "do_mg_l": 4.9,
+       "do_min_mg_l": 2.8
+      },
+      {
+       "date": "2022-08-31",
+       "do_mg_l": 5.7,
+       "do_min_mg_l": 3.3
+      },
+      {
+       "date": "2022-09-01",
+       "do_mg_l": 6.8,
+       "do_min_mg_l": 6.2
+      },
+      {
+       "date": "2022-09-02",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 2.2
+      },
+      {
+       "date": "2022-09-03",
+       "do_mg_l": 5.9,
+       "do_min_mg_l": 1.7
+      },
+      {
+       "date": "2022-09-04",
+       "do_mg_l": 6.6,
+       "do_min_mg_l": 4.4
+      },
+      {
+       "date": "2022-09-05",
+       "do_mg_l": 4.8,
+       "do_min_mg_l": 1.9
+      },
+      {
+       "date": "2022-09-06",
+       "do_mg_l": 3.7,
+       "do_min_mg_l": 1.1
+      },
+      {
+       "date": "2022-09-07",
+       "do_mg_l": 4.1,
+       "do_min_mg_l": 3.7
+      },
+      {
+       "date": "2022-09-08",
+       "do_mg_l": 4.5,
+       "do_min_mg_l": 3.9
+      },
+      {
+       "date": "2022-09-09",
+       "do_mg_l": 3.9,
+       "do_min_mg_l": 2.9
+      },
+      {
+       "date": "2022-09-10",
+       "do_mg_l": 6.2,
+       "do_min_mg_l": 3.0
+      },
+      {
+       "date": "2022-09-11",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 5.6
+      },
+      {
+       "date": "2022-09-12",
+       "do_mg_l": 6.8,
+       "do_min_mg_l": 5.7
+      },
+      {
+       "date": "2022-09-13",
+       "do_mg_l": 6.1,
+       "do_min_mg_l": 4.8
+      },
+      {
+       "date": "2022-09-14",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 4.7
+      },
+      {
+       "date": "2022-09-15",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 6.0
+      },
+      {
+       "date": "2022-09-16",
+       "do_mg_l": 6.9,
+       "do_min_mg_l": 6.4
+      },
+      {
+       "date": "2022-09-17",
+       "do_mg_l": 7.3,
+       "do_min_mg_l": 7.1
+      },
+      {
+       "date": "2022-09-18",
+       "do_mg_l": 7.4,
+       "do_min_mg_l": 6.8
+      },
+      {
+       "date": "2022-09-19",
+       "do_mg_l": 7.8,
+       "do_min_mg_l": 7.2
+      },
+      {
+       "date": "2022-09-20",
+       "do_mg_l": 7.9,
+       "do_min_mg_l": 7.4
+      },
+      {
+       "date": "2022-09-21",
+       "do_mg_l": 7.8,
+       "do_min_mg_l": 6.9
+      },
+      {
+       "date": "2022-09-22",
+       "do_mg_l": 7.5,
+       "do_min_mg_l": 6.9
+      }
+     ],
+     "actual_after": [
+      {
+       "date": "2022-09-23",
+       "do_mg_l": 6.9,
+       "do_min_mg_l": 6.3
+      },
+      {
+       "date": "2022-09-24",
+       "do_mg_l": 5.7,
+       "do_min_mg_l": 4.5
+      },
+      {
+       "date": "2022-09-25",
+       "do_mg_l": 8.0,
+       "do_min_mg_l": 4.7
+      },
+      {
+       "date": "2022-09-26",
+       "do_mg_l": 7.5,
+       "do_min_mg_l": 6.9
+      },
+      {
+       "date": "2022-09-27",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 5.4
+      },
+      {
+       "date": "2022-09-28",
+       "do_mg_l": 6.4,
+       "do_min_mg_l": 5.7
+      },
+      {
+       "date": "2022-09-29",
+       "do_mg_l": 6.7,
+       "do_min_mg_l": 6.4
+      }
+     ]
+    },
+    {
+     "measurement_date": "2023-12-24",
+     "label": "Sakin kış günü",
+     "data_status": "ok",
+     "risk_level": "dusuk",
+     "risk_probability_3d": 0.0,
+     "risk_probability_7d": 0.0,
+     "latest_do_mg_l": 11.5,
+     "latest_do_min_mg_l": 11.3,
+     "water_temp_c": 6.5,
+     "interpretation": "Model yakın dönemde kritik düşüş beklemiyor.",
+     "recommendation": "Rutin izlemeye devam edin.",
+     "model_inputs": {
+      "do_mg_l": 11.5,
+      "do_min_mg_l": 11.3,
+      "water_temp_c": 6.5,
+      "do_yesterday_mean": 11.4,
+      "do_prev3_mean": 11.6,
+      "water_temp_prev3_mean": 5.933,
+      "month_sin": -0.5,
+      "month_cos": 0.866
+     },
+     "history": [
+      {
+       "date": "2023-11-25",
+       "do_mg_l": 10.7,
+       "do_min_mg_l": 10.6
+      },
+      {
+       "date": "2023-11-26",
+       "do_mg_l": 11.1,
+       "do_min_mg_l": 10.7
+      },
+      {
+       "date": "2023-11-27",
+       "do_mg_l": 11.4,
+       "do_min_mg_l": 11.1
+      },
+      {
+       "date": "2023-11-28",
+       "do_mg_l": 11.4,
+       "do_min_mg_l": 11.2
+      },
+      {
+       "date": "2023-11-29",
+       "do_mg_l": 11.3,
+       "do_min_mg_l": 11.1
+      },
+      {
+       "date": "2023-11-30",
+       "do_mg_l": 11.3,
+       "do_min_mg_l": 11.0
+      },
+      {
+       "date": "2023-12-01",
+       "do_mg_l": 11.5,
+       "do_min_mg_l": 11.2
+      },
+      {
+       "date": "2023-12-02",
+       "do_mg_l": 11.1,
+       "do_min_mg_l": 11.0
+      },
+      {
+       "date": "2023-12-03",
+       "do_mg_l": 11.1,
+       "do_min_mg_l": 10.8
+      },
+      {
+       "date": "2023-12-04",
+       "do_mg_l": 11.7,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-05",
+       "do_mg_l": 11.8,
+       "do_min_mg_l": 11.5
+      },
+      {
+       "date": "2023-12-06",
+       "do_mg_l": 11.6,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-07",
+       "do_mg_l": 11.5,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-08",
+       "do_mg_l": 11.5,
+       "do_min_mg_l": 11.3
+      },
+      {
+       "date": "2023-12-09",
+       "do_mg_l": null,
+       "do_min_mg_l": null
+      },
+      {
+       "date": "2023-12-10",
+       "do_mg_l": 11.6,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-11",
+       "do_mg_l": 11.6,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-12",
+       "do_mg_l": 11.6,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-13",
+       "do_mg_l": 11.3,
+       "do_min_mg_l": 11.1
+      },
+      {
+       "date": "2023-12-14",
+       "do_mg_l": 11.2,
+       "do_min_mg_l": 11.0
+      },
+      {
+       "date": "2023-12-15",
+       "do_mg_l": 11.2,
+       "do_min_mg_l": 11.1
+      },
+      {
+       "date": "2023-12-16",
+       "do_mg_l": 11.8,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-17",
+       "do_mg_l": 11.9,
+       "do_min_mg_l": 11.6
+      },
+      {
+       "date": "2023-12-18",
+       "do_mg_l": 12.0,
+       "do_min_mg_l": 11.8
+      },
+      {
+       "date": "2023-12-19",
+       "do_mg_l": 11.8,
+       "do_min_mg_l": 11.6
+      },
+      {
+       "date": "2023-12-20",
+       "do_mg_l": 11.7,
+       "do_min_mg_l": 11.5
+      },
+      {
+       "date": "2023-12-21",
+       "do_mg_l": 11.7,
+       "do_min_mg_l": 11.4
+      },
+      {
+       "date": "2023-12-22",
+       "do_mg_l": 11.7,
+       "do_min_mg_l": 11.5
+      },
+      {
+       "date": "2023-12-23",
+       "do_mg_l": 11.4,
+       "do_min_mg_l": 11.3
+      },
+      {
+       "date": "2023-12-24",
+       "do_mg_l": 11.5,
+       "do_min_mg_l": 11.3
+      }
+     ],
+     "actual_after": [
+      {
+       "date": "2023-12-25",
+       "do_mg_l": 11.5,
+       "do_min_mg_l": 11.3
+      },
+      {
+       "date": "2023-12-26",
+       "do_mg_l": 11.8,
+       "do_min_mg_l": 11.6
+      },
+      {
+       "date": "2023-12-27",
+       "do_mg_l": 12.1,
+       "do_min_mg_l": 11.8
+      },
+      {
+       "date": "2023-12-28",
+       "do_mg_l": 12.2,
+       "do_min_mg_l": 11.8
+      },
+      {
+       "date": "2023-12-29",
+       "do_mg_l": 12.5,
+       "do_min_mg_l": 12.3
+      },
+      {
+       "date": "2023-12-30",
+       "do_mg_l": 12.4,
+       "do_min_mg_l": 12.2
+      },
+      {
+       "date": "2023-12-31",
+       "do_mg_l": 12.6,
+       "do_min_mg_l": 12.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "keban",
+   "name": "Keban Baraj Gölü (Türkiye uyarlama senaryosu)",
+   "lat": 38.64929,
+   "lng": 39.48811,
+   "coordinate_note": "Gölün coğrafi yer işareti; ölçüm istasyonu değil.",
+   "data_status": "veri_yetersiz",
+   "risk_level": "bilinmiyor",
+   "risk_probability_3d": null,
+   "risk_probability_7d": null,
+   "latest_do_mg_l": null,
+   "water_temp_c": null,
+   "ndci_status": "veri_yetersiz",
+   "ndti_status": "veri_yetersiz",
+   "forecast_series": [],
+   "interpretation": "Açık ve sürekli yerel oksijen ölçümü bulunmuyor.",
+   "recommendation": "Uyarı üretilmez; yerel oksijen ve sıcaklık ölçümü biriktirin."
+  }
+ ]
 }
