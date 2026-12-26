@@ -1,4 +1,5 @@
 // ZEYNEP SERVİSİ — BU DOSYANIN SAHİBİ ZEYNEP
+// ZEYNEP SERVİSİ — BU DOSYANIN SAHİBİ ZEYNEP
 import demo from '../data/demo_predictions.json';
 import { evaluateWaterCondition } from '../data/rules';
 
@@ -40,23 +41,19 @@ export async function predictScenario(payload) {
     const doVal = payload.latest_do_mg_l;
     const isDataMissing = doVal === null || doVal === undefined || Number.isNaN(doVal);
 
-    let prob3d = 0.20;
-    if (!isDataMissing) {
-      if (doVal < 5.0) prob3d = 0.85;
-      else if (doVal < 6.0 || payload.ndci_status === 'yuksek' || payload.ndti_status === 'yuksek') prob3d = 0.55;
-      else prob3d = 0.18;
-    }
-
     const evaluated = evaluateWaterCondition({
       ...payload,
       data_status: isDataMissing ? 'veri_yetersiz' : 'ok',
-      risk_probability_3d: prob3d,
-      risk_probability_7d: prob3d
+      risk_probability_3d: null,
+      risk_probability_7d: null
     });
 
     return {
       risk_level: evaluated.risk_level,
-      risk_probability_3d: isDataMissing ? null : prob3d,
+      // Model çalışmadığı için yüzde yok; sonuç yalnızca karar kurallarından gelir
+      risk_probability_3d: null,
+      risk_probability_7d: null,
+      source: 'rules',
       interpretation: evaluated.interpretation,
       recommendation: evaluated.recommendation
     };
