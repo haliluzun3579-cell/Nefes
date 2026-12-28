@@ -1,0 +1,19 @@
+Veri,Gun,Yontem,Kayit,Riskli gun,F1,Precision,Recall
+Cheney test (tum yil),3,Model,464,116,0.781,0.848,0.724
+Cheney test (tum yil),3,Basit kural (bugun min DO < 5),464,116,0.635,0.822,0.517
+Cheney test (tum yil),3,Hep 'riskli' de,464,116,0.4,0.25,1.0
+Cheney test (tum yil),7,Model,464,151,0.829,0.973,0.722
+Cheney test (tum yil),7,Basit kural (bugun min DO < 5),464,151,0.598,0.918,0.444
+Cheney test (tum yil),7,Hep 'riskli' de,464,151,0.491,0.325,1.0
+Cheney test (ay: 5-12),3,Model,344,116,0.781,0.848,0.724
+Cheney test (ay: 5-12),3,Basit kural (bugun min DO < 5),344,116,0.635,0.822,0.517
+Cheney test (ay: 5-12),3,Hep 'riskli' de,344,116,0.504,0.337,1.0
+Cheney test (ay: 5-12),7,Model,344,151,0.829,0.973,0.722
+Cheney test (ay: 5-12),7,Basit kural (bugun min DO < 5),344,151,0.598,0.918,0.444
+Cheney test (ay: 5-12),7,Hep 'riskli' de,344,151,0.61,0.439,1.0
+MILFORD (modelin gormedigi baraj),3,Model,1770,847,0.699,0.748,0.655
+MILFORD (modelin gormedigi baraj),3,Basit kural (bugun min DO < 5),1770,847,0.697,0.858,0.587
+MILFORD (modelin gormedigi baraj),3,Hep 'riskli' de,1770,847,0.647,0.479,1.0
+MILFORD (modelin gormedigi baraj),7,Model,1770,1072,0.795,0.859,0.74
+MILFORD (modelin gormedigi baraj),7,Basit kural (bugun min DO < 5),1770,1072,0.661,0.943,0.509
+MILFORD (modelin gormedigi baraj),7,Hep 'riskli' de,1770,1072,0.754,0.606,1.0

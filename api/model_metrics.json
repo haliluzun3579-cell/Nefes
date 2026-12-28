@@ -1,0 +1,50 @@
+{
+    "algorithm": "RandomForestClassifier",
+    "sklearn_version": "1.6.1",
+    "features": [
+        "do_mg_l",
+        "do_min_mg_l",
+        "water_temp_c",
+        "do_yesterday_mean",
+        "do_prev3_mean",
+        "water_temp_prev3_mean",
+        "month_sin",
+        "month_cos"
+    ],
+    "metrics": {
+        "3": {
+            "f1": 0.7813953488372093,
+            "precision": 0.8484848484848485,
+            "recall": 0.7241379310344828,
+            "confusion_matrix": [
+                [
+                    333,
+                    15
+                ],
+                [
+                    32,
+                    84
+                ]
+            ],
+            "test_kayit_sayisi": 464,
+            "validation_f1": 0.8461538461538461
+        },
+        "7": {
+            "f1": 0.8288973384030418,
+            "precision": 0.9732142857142857,
+            "recall": 0.7218543046357616,
+            "confusion_matrix": [
+                [
+                    310,
+                    3
+                ],
+                [
+                    42,
+                    109
+                ]
+            ],
+            "test_kayit_sayisi": 464,
+            "validation_f1": 0.8755364806866953
+        }
+    }
+}
