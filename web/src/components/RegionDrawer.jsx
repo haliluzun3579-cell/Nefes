@@ -2,13 +2,14 @@ import { motion } from 'framer-motion'
 import { X, Thermometer, Droplets, Lightbulb } from 'lucide-react'
 import { RISK, riskKey, fmt } from '../lib/risk'
 import NoData from './NoData'
+import FieldStatus from './FieldStatus'
 import OxygenChart from './OxygenChart'
 import { longDate } from '../lib/snapshots'
 import { ProbabilityBar, IndexBadge, RiskBadge } from './Indicators'
 
 // Haritada bir noktaya tıklayınca sağdan kayarak açılan detay çekmecesi.
 // "Veri yetersiz" istasyonda grafik ve olasılık yerine açık bir uyarı gösterir.
-export default function RegionDrawer({ region, threshold, onClose }) {
+export default function RegionDrawer({ region, threshold, onClose, onAdd, onRemove }) {
   const key = riskKey(region)
   const info = RISK[key]
   const noData = key === 'bilinmiyor'
@@ -37,7 +38,7 @@ export default function RegionDrawer({ region, threshold, onClose }) {
       </div>
 
       {noData ? (
-        <NoData region={region} />
+        <NoData region={region} onAdd={onAdd} />
       ) : (
         <>
           {/* Son ölçüm değerleri */}
@@ -53,20 +54,22 @@ export default function RegionDrawer({ region, threshold, onClose }) {
           </div>
 
           {/* 3 ve 7 günlük risk olasılıkları */}
-          <div className="mt-5 space-y-3">
+          {region.risk_probability_3d != null && <div className="mt-5 space-y-3">
             <ProbabilityBar label="3 gün içinde kritik düşüş riski" value={region.risk_probability_3d} />
             <ProbabilityBar label="7 gün içinde kritik düşüş riski" value={region.risk_probability_7d} />
-          </div>
+          </div>}
+
+          {region.field && <FieldStatus region={region} onAdd={onAdd} onRemove={onRemove} />}
 
           {/* Önceki 30 günün gerçek ölçümleri */}
-          <div className="mt-5">
+          {region.history?.length !== 1 && <div className="mt-5">
             <p className="mb-1 text-sm font-medium">Önceki 30 günün oksijeni (mg/L)</p>
             <OxygenChart key={region.measurement_date} region={region} threshold={threshold} height={180} />
-          </div>
+          </div>}
         </>
       )}
 
-      {!noData && (
+      {!noData && !region.field && (
         <div className="mt-5 grid grid-cols-2 gap-3">
           <IndexBadge name="NDCI" hint="Klorofil (alg) göstergesi" status={region.ndci_status} />
           <IndexBadge name="NDTI" hint="Bulanıklık göstergesi" status={region.ndti_status} />

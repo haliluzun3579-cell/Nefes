@@ -53,6 +53,13 @@ body {
   border: 3px solid #071422;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
+/* Kurum verisi: model bu gölde doğrulanmadığı için kesik çizgili halka */
+.nefes-marker .field {
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  border: 2px dashed currentColor;
+}
 /* Nabız (pulse) halkası: sadece yüksek riskli noktalarda */
 .nefes-marker .ring {
   position: absolute;

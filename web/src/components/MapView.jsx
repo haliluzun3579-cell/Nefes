@@ -6,7 +6,8 @@ import { RISK, riskKey } from '../lib/risk'
 
 // Her istasyon için renkli nokta işareti üretir.
 // Yüksek riskli noktalara nabız halkası eklenir.
-function makeIcon(color, pulse, selected) {
+// Kurumun eklediği veride kesik çizgili halka olur: model burada doğrulanmadı.
+function makeIcon(color, pulse, selected, field) {
   return L.divIcon({
     className: '',
     iconSize: [18, 18],
@@ -14,6 +15,7 @@ function makeIcon(color, pulse, selected) {
     html: `
       <div class="nefes-marker" style="color:${color}">
         ${pulse ? '<span class="ring"></span>' : ''}
+        ${field ? '<span class="field"></span>' : ''}
         <span class="dot" style="background:${color};${selected ? 'box-shadow:0 0 0 3px #17BEBB;' : ''}"></span>
       </div>`,
   })
@@ -73,11 +75,11 @@ export default function MapView({ regions, allRegions, selectedId, onSelect }) {
           <Marker
             key={r.id}
             position={[r.lat, r.lng]}
-            icon={makeIcon(RISK[key].color, key === 'yuksek', r.id === selectedId)}
+            icon={makeIcon(RISK[key].color, key === 'yuksek', r.id === selectedId, !!r.field)}
             eventHandlers={{ click: () => onSelect(r.id) }}
           >
             <Tooltip direction="top" offset={[0, -10]} className="nefes-tooltip">
-              {r.name} · {RISK[key].label}
+              {r.name} · {RISK[key].label}{r.field ? (r.field.sample ? ' · örnek veri' : ' · kurum verisi') : ''}
             </Tooltip>
           </Marker>
         )

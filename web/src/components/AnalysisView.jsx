@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { RISK, riskKey, fmt } from '../lib/risk'
 import NoData from './NoData'
+import FieldStatus from './FieldStatus'
 import OxygenChart from './OxygenChart'
 import { longDate } from '../lib/snapshots'
 import { ProbabilityBar, IndexBadge, RiskBadge } from './Indicators'
@@ -45,7 +46,7 @@ function ModelCard({ metrics }) {
 }
 
 // Analiz sekmesi: solda istasyon listesi, sağda seçili istasyonun büyük grafiği.
-export default function AnalysisView({ regions, selected, onSelect, threshold, metrics }) {
+export default function AnalysisView({ regions, selected, onSelect, threshold, metrics, onAdd, onRemove }) {
   const key = selected ? riskKey(selected) : null
 
   return (
@@ -93,24 +94,26 @@ export default function AnalysisView({ regions, selected, onSelect, threshold, m
               </div>
               <RiskBadge riskInfo={RISK[key]} pulse={key === 'yuksek'} />
             </div>
-            {key === 'bilinmiyor' ? <NoData region={selected} /> : (
+            {key === 'bilinmiyor' ? <NoData region={selected} onAdd={onAdd} /> : (
               <>
-                <div className="mt-4">
+                {selected.history?.length !== 1 && <div className="mt-4">
                   <p className="mb-2 text-sm font-medium">Önceki 30 günün oksijeni (mg/L)</p>
                   <OxygenChart key={`${selected.id}-${selected.measurement_date}`} region={selected} threshold={threshold} height={300} />
-                </div>
+                </div>}
+                {selected.field && <FieldStatus region={selected} onAdd={onAdd} onRemove={onRemove} />}
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  <div className="space-y-3">
+                  {selected.risk_probability_3d != null && <div className="space-y-3">
                     <ProbabilityBar label="3 günlük risk olasılığı" value={selected.risk_probability_3d} />
                     <ProbabilityBar label="7 günlük risk olasılığı" value={selected.risk_probability_7d} />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  </div>}
+                  {!selected.field && <div className="grid grid-cols-2 gap-3">
                     <IndexBadge name="NDCI" hint="Klorofil (alg)" status={selected.ndci_status} />
                     <IndexBadge name="NDTI" hint="Bulanıklık" status={selected.ndti_status} />
-                  </div>
+                  </div>}
                 </div>
               </>
             )}
+            {selected.field && <p className="mt-4">{selected.interpretation}</p>}
             <p className="mt-4 rounded-xl border border-cyan/30 bg-cyan/10 p-3 text-sm">
               <span className="font-medium">Saha önerisi: </span>{selected.recommendation}
             </p>
