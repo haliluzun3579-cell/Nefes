@@ -7,14 +7,15 @@ const LINKS = [
   { href: '#nasil', label: 'Nasıl çalışır?' },
 ]
 
-export default function TopBar({ source }) {
+// brandHidden: açılışta NEFES adı buraya uçarken yeri boş (görünmez) bekler.
+export default function TopBar({ source, brandHidden }) {
   const live = source === 'live'
   const color = live ? '#22C55E' : '#F59E0B'
 
   return (
     <header className="sticky top-0 z-[1200] border-b border-white/10 bg-deep/85 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#giris" className="flex items-center gap-2.5">
+        <a href="#giris" data-nefes-logo className={`flex items-center gap-2.5 ${brandHidden ? 'opacity-0' : ''}`}>
           <Logo />
           <span className="text-lg font-bold tracking-wide">NEFES</span>
         </a>

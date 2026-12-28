@@ -8,7 +8,7 @@ export default function Footer() {
           <p className="mt-1">Millî Teknoloji Atölyesi</p>
         </div>
         <div className="max-w-xl">
-          <p>Ölçümler: <a className="text-cyan underline underline-offset-2" href="https://waterdata.usgs.gov/monitoring-location/USGS-07144790/" target="_blank" rel="noreferrer">USGS 07144790, Cheney Barajı</a>. Harita: OpenStreetMap.</p>
+          <p>Ölçümler: <a className="text-cyan underline underline-offset-2" href="https://waterdata.usgs.gov/monitoring-location/USGS-07144790/" target="_blank" rel="noreferrer">USGS 07144790, Cheney Barajı</a>. Harita: OpenStreetMap. Dünya görüntüsü: NASA.</p>
           <p className="mt-1">Eğitim amaçlı prototiptir. Saha kararları için yerinde ölçüm yapılmalıdır.</p>
         </div>
       </div>
