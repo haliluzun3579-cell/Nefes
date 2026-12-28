@@ -25,7 +25,7 @@ export default function HowItWorks({ metrics }) {
           <li>Model tek bir istasyonun verisiyle eğitildi. Sıradaki adım, başka bir barajda sınamak.</li>
           {e && <li>Oksijen hâlâ güvenliyken yaklaşan düşüşü {e.toplam} günün {e.yakalanan}’unda önceden yakaladı. Bu oranı artırmayı hedefliyoruz.</li>}
           <li>Uydu göstergeleri (NDCI, NDTI) henüz modelde yok, sonraki aşamada eklenecek.</li>
-          <li>Keban için açık günlük ölçüm bulunmuyor. Veri sağlanırsa model orada da denenecek.</li>
+          <li>Keban için açık günlük ölçüm bulunmuyor. Yetkili kurumlar ölçüm ekledikçe veri birikecek; model yeterli kayıtla yeniden eğitilip orada sınanacak.</li>
         </ul>
       </div>
     </section>
