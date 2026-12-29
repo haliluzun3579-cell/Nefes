@@ -1,84 +1,122 @@
-# NEFES — Göl ve Barajlarda Çözünmüş Oksijen Erken Uyarı Sistemi
+# NEFES: Göl ve Barajlar İçin Çözünmüş Oksijen Erken Uyarı Prototipi
 
 **FUB3V Ekibi · Millî Teknoloji Atölyesi**
 
-**NEFES**, göl ve barajlarda sudaki **çözünmüş oksijenin (DO)** önümüzdeki **3–7 gün içinde** kritik seviyeye düşme riskini tahmin eden ve riskli bölgeleri harita üzerinde gösteren bir **erken uyarı sistemi prototipidir**.
+NEFES, günlük oksijen ve su sıcaklığı ölçümlerine bakarak sudaki çözünmüş oksijenin **3 ve 7 gün içinde 5 mg/L'nin altına düşme riskini** hesaplar. Sonucu harita üzerinde gösterir ve sahada ne yapılacağını önerir.
 
----
+> Bu bir öğrenci prototipidir, canlı bir uyarı sistemi değildir. Saha kararları için yerinde ölçüm yapılmalıdır.
 
-## Hangi Soruna Çözüm Buluyor?
+## Sorun
 
-Göl ve barajlarda sudaki çözünmüş oksijen miktarı kritik düzeyin altına düştüğünde (örnek tasarım eşiği: **`< 5 mg/L`**) balık ölümleri, su kalitesinde bozulma ve ekosistem kayıpları yaşanabilir. Mevcut saha ölçümleri çoğu zaman pahalı, seyrek ve **olay gerçekleştikten sonra** fark edilir.
+Oksijen kritik düzeyin altına inince balıklar ve diğer canlılar tehlikeye girer. Ölçüm bugünkü durumu gösterir, yaklaşan düşüşü göstermez. NEFES bu düşüşü önceden tahmin ederek önlem için zaman kazandırmayı amaçlar.
 
-NEFES, bu soruna **erken uyarı** yaklaşımıyla çözüm sunar: saha ekiplerine *nerede ve ne zaman* ölçüm yapmaları gerektiğini günler öncesinden bildirerek kaynakların doğru bölgeye yönlendirilmesine yardımcı olur.
+5 mg/L, projede kullandığımız örnek eşiktir. Kritik değer balık türüne ve koşullara göre değişebilir.
 
----
-
-## Projenin Amacı
-
-* Geçmiş su kalitesi ölçümleri, sıcaklık, hava durumu ve hazır uydu göstergelerini bir araya getirerek **3 ve 7 günlük düşük DO riskini** tahmin etmek.
-* Riskli bölgeleri, gerekçesini ve **veri yetersiz** olan alanları anlaşılır bir **interaktif harita** üzerinde sunmak.
-* Ham tahmin çıktısını saha ekiplerinin uygulayabileceği **somut ve anlaşılır aksiyon önerilerine** dönüştürmek.
-
-> **Önemli Kapsam Sınırı:**  
-> Uydu görüntüleri çözünmüş oksijeni **doğrudan ölçmez**; alg/klorofil-a (**NDCI**) ve bulanıklık (**NDTI**) için dolaylı gösterge sunar. Fiziksel saha sensör kiti (**ESP32, sıcaklık sensörü ve DO probu**) bu 5 günlük prototip kapsamına dahil değildir; **gelecek aşama** olarak planlanmaktadır.
-
----
-
-## Sistem Nasıl Çalışır?
+## Nasıl çalışır?
 
 ```mermaid
 flowchart LR
-    A["Veri Kaynakları<br/>(DO, Sıcaklık, Hava, Uydu CSV)"] --> B["Ön İşleme & Özellik Üretimi<br/>(Temizleme, NDCI/NDTI, %90 Sınırı)"]
-    B --> C["Random Forest Modeli<br/>(Kronolojik %70 / %15 / %15)"]
-    C --> D["FastAPI Servisi<br/>(+ JSON Yedek Modu)"]
-    D --> E["İnteraktif Web Arayüzü<br/>(Harita, Grafik & Saha Önerileri)"]
+    A["USGS günlük ölçümleri<br/>(oksijen, su sıcaklığı)"] --> B["Temizleme ve<br/>özellik üretimi"]
+    B --> C["Random Forest<br/>(3 ve 7 gün)"]
+    C --> D["FastAPI servisi"]
+    D --> E["Web arayüzü<br/>(harita, grafik, öneri)"]
+    F["Yedek JSON"] -. "API kapalıysa" .-> E
 ```
 
-### 1. Veri Toplama ve Özellik Üretimi
-* Model, açık kaynaklı ve zaman damgalı gerçek su kalitesi veri setleriyle beslenir (bkz. `NEFES_Veri_Kaynaklari.pdf`).
-* Uydu tarafında iki temel indeks kullanılır:
-  * **NDCI** `= (B5 − B4) / (B5 + B4)` → Klorofil / alg yoğunluğu göstergesi
-  * **NDTI** `= (B4 − B3) / (B4 + B3)` → Bulanıklık göstergesi
-* Her bölge **kendi geçmiş aynı mevsim değerleriyle** karşılaştırılır. Değer geçmişin **%90 sınırını** aşıyorsa inceleme için işaretlenir; yeterli geçmiş veri yoksa **`veri yetersiz`** yazılır.
+1. **Veri:** Günlük kayıtlar temizlenir. Eksik günler tahminle doldurulmaz.
+2. **Model:** 3 ve 7 gün için iki ayrı `RandomForestClassifier` kullanılır. Girdiler şunlardır:
+   - bugünün ortalama ve en düşük oksijeni, su sıcaklığı
+   - dünün ortalama oksijeni
+   - önceki 3 günün ortalama oksijeni ve sıcaklığı
+   - yılın hangi ayında olduğu
+3. **Risk düzeyi:** Olasılık %70 ve üzerindeyse yüksek, %40 ile %70 arasındaysa orta, altındaysa düşük.
+4. **Öneri:** Risk yüksekse 24 saat içinde yerinde ölçüm, ortaysa daha sık izleme önerilir. Yeterli ölçüm yoksa tahmin üretilmez, "veri yetersiz" yazılır.
 
-### 2. Tahmin Modeli ve Doğrulama
-* **Algoritma:** `RandomForestClassifier` (3 günlük ve 7 günlük risk tahmini ayrı değerlendirilir).
-* **Hedef:** Önümüzdeki 3 veya 7 gün içinde ölçülen en düşük çözünmüş oksijenin örnek eşik olan **`5 mg/L`** altına düşüp düşmeyeceği (`1 = Riskli`, `0 = Normal`).
-* **Veri sızıntısını önleme:** Rastgele bölme yapılmaz. Veriler tarihe göre sıralanarak **ilk %70 eğitim, sonraki %15 ayar (validation), son %15 test** olarak ayrılır.
-* **Başarı ölçütü:** F1 skoru (uzun vadeli proje hedefi **`≥ %80`**; gerçek elde edilen test sonuçları ayrıca raporlanır), Precision, Recall ve Confusion Matrix.
+## Sonuçlar
 
-### 3. Karar Kuralları (Renk Değişimi Tek Başına Alarm Değildir)
+Model, Cheney Barajı'nın 2014–2021 verisiyle eğitildi. Veriler rastgele değil, tarih sırasına göre ayrıldı. Test, modelin görmediği 23 Temmuz 2022 – 24 Aralık 2023 arasındaki 464 günde yapıldı.
 
-| Gözlenen Değişim | Yorum | Önerilen Aksiyon |
-| :--- | :--- | :--- |
-| **NDCI ↑**, bulanıklık normal | Alg artışı olasıdır. | Aynı konumda klorofil-a ölçümü veya hücre sayımı ile doğrulayın. |
-| Yağış sonrası **NDTI ↑**, NDCI sabit | Taşınan tortu etkili olabilir. | Yağış ve saha bulanıklık kayıtlarını karşılaştırın. |
-| **İki gösterge birlikte ↑** | Neden belirsizdir. | Bölgeyi öncelikli saha kontrolü için işaretleyin. |
-| **DO riski yüksek** | Kritik düşüş riski (`< 5 mg/L`). | 24 saat içinde yerinde DO ölçümü planlayın. |
-| Yeterli geçmiş veri yok | `veri yetersiz` | Uyarı üretmeyin; bölgede ek ölçüm kaydı biriktirin. |
+| Tahmin | F1 | Kesinlik | Duyarlılık |
+| :--- | ---: | ---: | ---: |
+| 3 gün | 0,78 | 0,85 | 0,72 |
+| 7 gün | 0,83 | 0,97 | 0,72 |
 
-### 4. API ve Çökmez Demo Mimarisi
-* **Backend (`api/`):** Tek dosyalı hafif **FastAPI** servisi (`/health`, `/regions`, `/predict`).
-* **Yedek Modu (`data/demo_predictions.json`):** Canlı sunum sırasında API kapalı veya erişilemez olursa web arayüzü otomatik olarak yerel JSON çıktısını okuyarak kesintisiz çalışır.
-* **Arayüz (`web/`):** **React (Vite) + Tailwind CSS + Framer Motion + Leaflet + Recharts** ile hazırlanmış, animasyonlu, haritalı ve grafikli web uygulaması.
+3 günlük tahminde 116 riskli günün 84'ü yakalandı, 32'si kaçırıldı, 15 kez yanlış alarm verildi.
 
----
+### Başka bir barajda deneme
 
-## Pilot Bölge Yaklaşımı
+Aynı model, yeniden eğitilmeden Milford Gölü'nün 1.770 gününde denendi. Karşılaştırma için "oksijen bugün 5 mg/L'nin altındaysa riskli de" kuralı kullanıldı.
 
-Modelin güvenilir ve tutarlı olması için harita ve değerlendirme **seçilen açık veri setinin gerçek bölgesi ve koordinatları** üzerinden yürütülür. Türkiye'den bir göl/baraj (ör. Keban Baraj Gölü veya Hazar Gölü) gösterilecekse, açık ve sürekli yerel ölçüm verisi bulunmadığı sürece bu durum açıkça ***"Türkiye uyarlama senaryosu"*** olarak belirtilir.
+| Tahmin | Model, F1 | Basit kural, F1 |
+| :--- | ---: | ---: |
+| 3 gün | 0,70 | 0,70 |
+| 7 gün | 0,80 | 0,66 |
 
----
+Model 7 günlük tahminde basit kuralı geçti, 3 günlük tahminde aynı düzeyde kaldı. Ayrıntılar: [`data/milford_sonuclari.csv`](data/milford_sonuclari.csv).
 
-## Klasör Yapısı
+## Çalıştırma
+
+Gerekenler: **Python 3.11 veya üzeri** ve **Node.js LTS**.
+
+**1. API** (birinci terminal)
+
+```bash
+cd api
+python -m pip install -r requirements.txt
+python -m uvicorn app:app --port 8000
+```
+
+**2. Web arayüzü** (ikinci terminal)
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Tarayıcıda http://localhost:5173 adresini açın. API çalışmıyorsa site yedek veriyle açılır ve model yüzdesi yerine basit karar kurallarını kullanır.
+
+| API adresi | Ne yapar? |
+| :--- | :--- |
+| `GET /health` | Servisin çalıştığını bildirir |
+| `GET /regions` | İstasyonları ve hazır tahminleri verir |
+| `POST /predict` | Girilen değerler için 3 ve 7 günlük riski hesaplar |
+
+## Sitede neler var?
+
+- **Harita ve analiz:** İstasyonların risk durumu, önceki 30 günün grafiği ve sonrasında gerçekte ne olduğu
+- **Senaryo deneme:** Değerleri değiştirip riski hesaplama
+- **Kurum verisi ekleme:** CSV veya elle girilen ölçümlerin kontrol edilip haritaya eklenmesi. Ölçümler yalnızca o tarayıcıda saklanır. Gerçek sistemde bunu yalnızca yetkili kurumların yapması planlanıyor.
+
+`web/public/ornek_kurum_verisi.csv` dosyasındaki değerler kurgudur, gerçek ölçüm değildir.
+
+## Sınırlılıklar
+
+- Türkiye'den günlük ölçüm verimiz yok. Keban Baraj Gölü yalnızca **Türkiye uyarlama senaryosu** olarak gösterilir. Ölçüm eklenmedikçe tahmin üretilmez; eklenirse sonuç "bu gölde henüz doğrulanmadı" notuyla verilir.
+- Model tek bir barajın verisiyle eğitildi. Yeni bir barajda kullanılmadan önce oranın verisiyle ayarlanması gerekir.
+- Oksijen henüz güvenliyken yaklaşan düşüşlerin yaklaşık yarısı yakalanabiliyor (3 günde 56 günün 29'u).
+- Hava durumu ve uydu göstergeleri (NDCI, NDTI) **modelde kullanılmıyor**. Uydu, çözünmüş oksijeni doğrudan ölçmez.
+
+## Sonraki adımlar
+
+1. Keban için yerel ölçüm bulmak ve modeli bu veriyle yeniden eğitip sınamak
+2. Hava durumu ve uydu göstergelerini eklemek
+3. Kurum verileri için veritabanı ve yetkili kullanıcı girişi
+4. Sahada sensörle sürekli ölçüm
+
+## Klasörler
 
 ```text
-nefes-fub3v/
-├── README.md                    # Projenin ana tanıtım ve yöntem dokümanı
-├── data/                        # Veri dosyaları ve demo_predictions.json
-├── notebooks/                   # Google Colab (.ipynb) veri ve model defterleri
-├── api/                         # Hafif FastAPI servisi ve eğitilmiş model
-├── web/                         # React + Tailwind + Framer Motion web arayüzü
-└── presentation/                # FUB3V sunumu ve PDF yedeği
+├── api/            FastAPI servisi ve eğitilmiş modeller
+├── data/           Ham, temiz ve işlenmiş veriler, Milford sonuçları
+├── notebooks/      Veri hazırlama, model eğitimi ve Milford testi
+├── web/            React arayüzü
+├── presentation/   Grafikler
+└── gorevler/       Görev rehberleri ve veri notları
 ```
+
+## Kaynaklar
+
+- **Ölçümler:** U.S. Geological Survey (USGS), [07144790 Cheney Barajı](https://waterdata.usgs.gov/monitoring-location/USGS-07144790/) ve [391259097001800 Milford Gölü](https://waterdata.usgs.gov/monitoring-location/USGS-391259097001800/), Kansas, ABD
+- **Harita:** © OpenStreetMap katkıcıları
+- **Açılıştaki Dünya görüntüsü:** NASA
